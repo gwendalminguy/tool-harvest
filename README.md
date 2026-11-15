@@ -4,7 +4,7 @@ A data acquisition and extraction tool designed to collect, archive, and structu
 
 ## Description
 
-The project aims to provide a reusable and extensible framework for retrieving data from different content providers and media types. The initial focus is on collecting radio programme records from the [INA Catalogue](https://catalogue.ina.fr/), starting with *Le Masque et la Plume*, a broadcast from **France Inter**.
+The project aims to provide a reusable and extensible framework for retrieving data from different content providers and media types. The initial focus is on collecting radio programme records from the [INA Catalogue](https://catalogue.ina.fr/).
 
 ## Objectives
 
@@ -16,29 +16,51 @@ The project aims to provide a reusable and extensible framework for retrieving d
 - Preserve source references and data provenance.
 - Provide structured data that can be exported and consumed by other applications.
 
+## Flow Logic
+
+On launch, Dig works as follow:
+
+1. **Selection**: select a data source and a media type.
+2. **Discovery**: query the source catalogue to discover available notice identifiers.
+3. **Process**: retrieve notices individually and archive their original content as HTML files.
+4. **Extraction**: extract relevant information from the archived documents.
+5. **Export**: produce structured records that can be consumed by other applications.
+
 ## Project Structure
 
 The project contains several files and directories, which are the following:
 
 | Files | Description |
 | :---- | :---------- |
-| `data/db/<SOURCE>.db` | The local database file for each source. |
-| `data/.../<SOURCE>/<TYPE>/raw/<ID>.html` | The original raw HTML documents. |
-| `data/.../<SOURCE>/<TYPE>/metadata/<ID>.json` | The JSON files with documents download metadata. |
-| [`schemas/`](schemas/) | The SQL database schemas. |
-| [`scripts/`](scripts/) | The acquisition and extraction scripts. |
+| [`src/`](src/) | ... |
+| [`tests/`](tests/) | ... |
+| [`CHANGELOG.md`](CHANGELOG.md) | The markdown file listing the changes history of the tool. |
 | [`LICENSE`](LICENSE) | The text file defining the license of the tool. |
-| [`requirements.txt`](requirements.txt) | The text file listing the dependencies of the tool. |
+| [`README.md`](README.md) | The markdown file introducting the tool. |
+| [`pyproject.toml`](pyproject.toml) | The packaging configuration file. |
+
+## Output Format
+
+```
+data/
+└── <TITLE>/
+    ├── discovery.json
+    └── notices/
+        ├── raw/
+        │   └── <ID>.html
+        └── extracted/
+            └── <ID>.json
+```
 
 ## Sources
 
-The acquisition process is designed to support multiple sources.
+The acquisition process is designed to support multiple sources and media types.
 
-**Initial sources**:
+**Available sources**:
 
 - [INA Catalogue](https://catalogue.ina.fr)
 
-**Initial media type**:
+**Available media types**:
 
 - Radio Programmes
 
@@ -46,14 +68,12 @@ Additional sources and media types may be supported as the project evolves.
 
 ## Data Acquisition
 
-The acquisition process is divided into distinct stages:
+The acquisition process is divided into two distinct stages:
 
-1. **Discovery**: search external sources and build an inventory of available records and their identifiers.
-2. **Download**: retrieve individual records and archive their original content.
-3. **Extraction**: extract relevant information from archived documents.
-4. **Normalization**: transform extracted information into a consistent, structured format.
+1. **Discover**: search external sources and build an inventory of available records with their identifiers.
+2. **Process**: retrieve individual records, archive their original content and extract structured information.
 
-Raw documents are preserved independently from extracted data, allowing extraction rules to evolve without repeatedly querying external sources. All acquired data is stored locally in the `data/` directory.
+Raw documents are preserved independently from extracted data, allowing extraction rules to evolve without repeatedly querying external sources. All acquired data is stored locally in a `data/` directory.
 
 ## Installation
 
