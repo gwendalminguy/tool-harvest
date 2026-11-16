@@ -1,5 +1,5 @@
 """
-sources/ina/client.py
+dig/sources/ina/client.py
 Module containing INA client.
 """
 import httpx
