@@ -34,10 +34,11 @@ class INAClient:
         """
         params = {
             "base_label": base_label,
-            "itoustext": title,
+            "itousti_exact": title,
             "sujets_filter": "Sujet",
             "ch": media_name,
             "bool_operator": "AND",
+            "tri": "datdif0",
             "nbLignes": "500",
             "page": page,
         }
