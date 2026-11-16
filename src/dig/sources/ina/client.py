@@ -6,6 +6,9 @@ import httpx
 
 
 class INAClient:
+    """
+    Simple INA Client.
+    """
     BASE_URL = "https://catalogue.ina.fr/docListe/TV-RADIO"
     USER_AGENT = "Dig/0.1.0"
 
