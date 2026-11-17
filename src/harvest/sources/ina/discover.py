@@ -1,4 +1,3 @@
-
 """
 harvest/sources/ina/discover.py
 Module containing INA discovery functions.
