@@ -1,5 +1,5 @@
 """
-dig/sources/ina/client.py
+harvest/sources/ina/client.py
 Module containing INA client.
 """
 import httpx
@@ -10,7 +10,7 @@ class INAClient:
     Simple INA Client.
     """
     BASE_URL = "https://catalogue.ina.fr/docListe/TV-RADIO"
-    USER_AGENT = "Dig/0.1.0"
+    USER_AGENT = "Harvest/0.1.0"
 
     def __init__(self):
         self.client = httpx.AsyncClient(
