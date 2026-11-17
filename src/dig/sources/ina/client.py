@@ -25,7 +25,7 @@ class INAClient:
         self,
         *,
         base_label: str,
-        title: str,
+        emission_title: str,
         media_name: str,
         page: int = 1,
     ) -> str:
@@ -34,7 +34,7 @@ class INAClient:
         """
         params = {
             "base_label": base_label,
-            "itousti_exact": title,
+            "itousti_exact": emission_title,
             "sujets_filter": "Sujet",
             "ch": media_name,
             "bool_operator": "AND",
