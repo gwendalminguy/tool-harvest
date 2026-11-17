@@ -1,4 +1,4 @@
-# Dig
+# Harvest
 
 A data acquisition and extraction tool designed to collect, archive, and structure information from multiple sources.
 
@@ -18,7 +18,7 @@ The project aims to provide a reusable and extensible framework for retrieving d
 
 ## Flow Logic
 
-On launch, Dig works as follow:
+On launch, Harvest works as follow:
 
 1. **Selection**: select a data source and a media type.
 2. **Discovery**: query the source catalogue to discover available notice identifiers.
@@ -77,14 +77,14 @@ Raw documents are preserved independently from extracted data, allowing extracti
 
 ## Installation
 
-In order to install Dig, the two steps of this guide must be followed:
+In order to install Harvest, the two steps of this guide must be followed:
 
 **1. Cloning the repository**
 
-To use Dig, this repository must be cloned locally, using the following command:
+To use Harvest, this repository must be cloned locally, using the following command:
 
 ```bash
-git clone https://github.com/gwendalminguy/tool-dig.git
+git clone https://github.com/gwendalminguy/tool-harvest.git
 ```
 
 **2. Installing the dependencies**
