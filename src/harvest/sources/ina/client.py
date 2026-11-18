@@ -31,9 +31,7 @@ class INAClient:
             response = await self.client.get(url, params=params)
             response.raise_for_status()
         except httpx.HTTPStatusError as e:
-            raise RuntimeError(
-                f"INA returned HTTP {e.response.status_code}: {url}"
-            ) from e
+            raise RuntimeError(f"INA returned HTTP {e.response.status_code}: {url}") from e
         except httpx.RequestError as e:
             raise RuntimeError(f"Failed to reach INA: {url}") from e
 
