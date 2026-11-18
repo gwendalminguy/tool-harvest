@@ -12,6 +12,7 @@ from urllib.parse import urlparse
 import asyncio
 import json
 import unicodedata
+import re
 
 MEDIA_TYPES = {
     "radio": "RADIO",
@@ -126,10 +127,6 @@ def _extract_notice_id(url: str) -> str | None:
     match = re.search(r"/doc/TV-RADIO/([^/]+)", path)
 
     return match.group(1) if match else None
-
-
-import re
-import unicodedata
 
 
 def slugify(value: str) -> str:
