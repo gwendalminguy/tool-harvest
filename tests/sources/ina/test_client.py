@@ -15,7 +15,8 @@ async def ina_client():
 
     yield client
 
-    await client.close()
+    if not client.client.is_closed:
+        await client.close()
 
 
 class TestINAClient:
@@ -63,7 +64,7 @@ class TestINAClient:
             return_value=httpx.Response(500)
         )
 
-        with pytest.raises(RuntimeError, match="HTTP error from INA"):
+        with pytest.raises(RuntimeError, match="HTTP 500"):
             await ina_client.search(
                 base_label="RADIO",
                 emission_title="Le masque et la plume",
@@ -77,7 +78,7 @@ class TestINAClient:
             side_effect=httpx.ConnectError("Connection refused")
         )
 
-        with pytest.raises(RuntimeError, match="Failed to fetch INA"):
+        with pytest.raises(RuntimeError, match="Failed to reach INA"):
             await ina_client.search(
                 base_label="RADIO",
                 emission_title="Le masque et la plume",

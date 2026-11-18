@@ -18,6 +18,27 @@ class INAClient:
             timeout=10,
         )
 
+    async def _request(
+        self,
+        url: str,
+        *,
+        params: dict | None = None,
+    ) -> str:
+        """
+        Execute an HTTP GET request and handle potential errors.
+        """
+        try:
+            response = await self.client.get(url, params=params)
+            response.raise_for_status()
+        except httpx.HTTPStatusError as e:
+            raise RuntimeError(
+                f"INA returned HTTP {e.response.status_code}: {url}"
+            ) from e
+        except httpx.RequestError as e:
+            raise RuntimeError(f"Failed to reach INA: {url}") from e
+
+        return response.text
+
     async def close(self):
         await self.client.aclose()
 
@@ -30,7 +51,7 @@ class INAClient:
         page: int = 1,
     ) -> str:
         """
-        Search for notices from INA.
+        Search for INA notices.
         """
         params = {
             "base_label": base_label,
@@ -43,15 +64,4 @@ class INAClient:
             "page": page,
         }
 
-        try:
-            response = await self.client.get(
-                self.BASE_URL,
-                params=params,
-            )
-            response.raise_for_status()
-        except httpx.RequestError as e:
-            raise RuntimeError(f"Failed to fetch INA: {self.BASE_URL}") from e
-        except httpx.HTTPStatusError as e:
-            raise RuntimeError(f"HTTP error from INA: {self.BASE_URL}") from e
-
-        return response.text
+        return await self._request(self.BASE_URL, params=params)
