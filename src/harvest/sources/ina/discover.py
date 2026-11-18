@@ -3,6 +3,7 @@ harvest/sources/ina/discover.py
 Module containing INA discovery functions.
 """
 from harvest.sources.ina.client import INAClient
+from harvest.sources.ina.validation import validate_media_type, validate_media_name
 
 from bs4 import BeautifulSoup
 from datetime import datetime
@@ -13,14 +14,6 @@ import asyncio
 import json
 import unicodedata
 import re
-
-MEDIA_TYPES = {
-    "radio": "RADIO",
-    "tv_nationale": "TVNAT",
-    "tv_regionale": "TVREG",
-    "tv_satellite": "TVSAT",
-    "tv_publicite": "PUBTV",
-}
 
 DATA_DIR = Path("data")
 
@@ -34,17 +27,15 @@ async def search_source(
     """
     Search the INA catalogue and return discovered notices.
     """
-    base_label = MEDIA_TYPES.get(media_type)
-
-    if base_label is None:
-        raise ValueError(f"Media type not available: {media_type}")
+    validate_media_type(media_type)
+    validate_media_name(media_name)
 
     page = 1
     notices = {}
 
     while True:
         html = await client.search(
-            base_label=base_label,
+            base_label=media_type,
             emission_title=emission_title,
             media_name=media_name,
             page=page,
@@ -235,7 +226,7 @@ async def discover(
 
 if __name__ == "__main__":
     asyncio.run(discover(
-        media_type="radio",
+        media_type="RADIO",
         media_name="France Inter",
         emission_title="le masque et la plume",
     ))
