@@ -20,10 +20,10 @@ The project aims to provide a reusable and extensible framework for retrieving d
 
 On launch, Harvest works as follow:
 
-1. **Selection**: select a data source and a media type.
-2. **Discovery**: query the source catalogue to discover available notice identifiers.
+1. **Selection**: select a data source, a media type, a media name, and a title to search for.
+2. **Discovery**: query the source catalogue to discover available records and their notice identifier.
 3. **Process**: retrieve notices individually and archive their original content as HTML files.
-4. **Extraction**: extract relevant information from the archived documents.
+4. **Extraction**: extract relevant information from the archived documents as JSON files.
 5. **Export**: produce structured records that can be consumed by other applications.
 
 ## Project Structure
@@ -32,8 +32,8 @@ The project contains several files and directories, which are the following:
 
 | Files | Description |
 | :---- | :---------- |
-| [`src/`](src/) | ... |
-| [`tests/`](tests/) | ... |
+| [`src/`](src/) | The package source code directory. |
+| [`tests/`](tests/) | The package tests directory. |
 | [`CHANGELOG.md`](CHANGELOG.md) | The markdown file listing the changes history of the tool. |
 | [`LICENSE`](LICENSE) | The text file defining the license of the tool. |
 | [`README.md`](README.md) | The markdown file introducting the tool. |
@@ -54,24 +54,20 @@ data/
 
 ## Sources
 
-The acquisition process is designed to support multiple sources and media types.
+The acquisition process is designed to support multiple sources.
 
-**Available sources**:
+**Available Sources**:
 
 - [INA Catalogue](https://catalogue.ina.fr)
 
-**Available media types**:
-
-- Radio Programmes
-
-Additional sources and media types may be supported as the project evolves.
+Additional sources may be supported as the project evolves.
 
 ## Data Acquisition
 
 The acquisition process is divided into two distinct stages:
 
-1. **Discover**: search external sources and build an inventory of available records with their identifiers.
-2. **Process**: retrieve individual records, archive their original content and extract structured information.
+1. **Discover**: search external sources and build a detailed inventory of available records with their identifiers.
+2. **Process**: retrieve individual records, archive their original content as HTML files and extract structured information as JSON files.
 
 Raw documents are preserved independently from extracted data, allowing extraction rules to evolve without repeatedly querying external sources. All acquired data is stored locally in a `data/` directory.
 
@@ -92,7 +88,7 @@ git clone https://github.com/gwendalminguy/tool-harvest.git
 ```bash
 python3 -m venv venv
 source venv/bin/activate
-pip install -r requirements.txt
+pip install tool-harvest
 ```
 
 ## Project Status
