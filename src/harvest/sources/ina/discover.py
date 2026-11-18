@@ -59,7 +59,8 @@ async def search_source(
             notices[notice["id"]] = notice
 
         page += 1
-        await asyncio.sleep(1)
+
+        await asyncio.sleep(0.5)
 
     return list(notices.values())
 
@@ -207,12 +208,12 @@ def save_discovery(
     return output_file
 
 
-async def main():
+async def discover(
+    media_type: str,
+    media_name: str,
+    emission_title: str,
+):
     client = INAClient()
-
-    media_type = "radio"
-    media_name = "France Inter"
-    emission_title = "le masque et la plume"
 
     notices = await search_source(
         client=client,
@@ -233,4 +234,8 @@ async def main():
 
 
 if __name__ == "__main__":
-    asyncio.run(main())
+    asyncio.run(discover(
+        media_type="radio",
+        media_name="France Inter",
+        emission_title="le masque et la plume",
+    ))
