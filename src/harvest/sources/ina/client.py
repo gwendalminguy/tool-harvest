@@ -65,3 +65,9 @@ class INAClient:
         }
 
         return await self._request(self.BASE_URL, params=params)
+
+    async def fetch(self, url: str) -> str:
+        """
+        Fetch an INA notice page.
+        """
+        return await self._request(url)
