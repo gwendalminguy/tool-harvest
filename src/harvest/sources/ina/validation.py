@@ -6,11 +6,11 @@ from pathlib import Path
 
 import json
 
-DATA_DIR = Path(__file__).parent / "resources"
+RESOURCES_DIR = Path(__file__).parent / "resources"
 
 
 def load_json(filename: str) -> list[str]:
-    path = DATA_DIR / filename
+    path = RESOURCES_DIR / filename
 
     with path.open(encoding="utf-8") as file:
         return json.load(file)
