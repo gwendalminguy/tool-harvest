@@ -27,9 +27,6 @@ async def search_source(
     """
     Search the INA catalogue and return discovered notices.
     """
-    validate_media_type(media_type)
-    validate_media_name(media_name)
-
     page = 1
     notices = {}
 
@@ -203,15 +200,21 @@ async def discover(
     media_type: str,
     media_name: str,
     emission_title: str,
-):
+) -> None:
+    validate_media_type(media_type)
+    validate_media_name(media_name)
+
     client = INAClient()
 
-    notices = await search_source(
-        client=client,
-        media_type=media_type,
-        media_name=media_name,
-        emission_title=emission_title,
-    )
+    try:
+        notices = await search_source(
+            client=client,
+            media_type=media_type,
+            media_name=media_name,
+            emission_title=emission_title,
+        )
+    finally:
+        await client.close()
 
     output_file = save_discovery(
         notices=notices,
