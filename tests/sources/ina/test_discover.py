@@ -399,6 +399,49 @@ class TestDiscover:
     Tests for discover.
     """
     @pytest.mark.asyncio
+    async def test_discover(self, mocker):
+        notices = [{"id": "123", "url": "https://example.com"}]
+        output_file = Path("discovery.json")
+
+        mock_search = mocker.patch(
+            "harvest.sources.ina.discover.search_source",
+            return_value=notices,
+        )
+
+        mock_save = mocker.patch(
+            "harvest.sources.ina.discover.save_discovery",
+            return_value=output_file,
+        )
+
+        mock_client = mocker.patch(
+            "harvest.sources.ina.discover.INAClient"
+        )
+
+        mock_client.return_value.close = mocker.AsyncMock()
+
+        await discover(
+            media_type="RADIO",
+            media_name="France Inter",
+            emission_title="le masque et la plume",
+        )
+
+        mock_search.assert_awaited_once_with(
+            client=mock_client.return_value,
+            media_type="RADIO",
+            media_name="France Inter",
+            emission_title="le masque et la plume",
+        )
+
+        mock_save.assert_called_once_with(
+            notices=notices,
+            media_type="RADIO",
+            media_name="France Inter",
+            emission_title="le masque et la plume",
+        )
+
+        mock_client.return_value.close.assert_awaited_once()
+
+    @pytest.mark.asyncio
     async def test_discover_invalid_media_type(self):
         with pytest.raises(ValueError, match="Unsupported media type"):
             await discover(
