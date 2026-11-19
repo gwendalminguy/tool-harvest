@@ -8,6 +8,7 @@ from harvest.sources.ina.process import (
     fetch_item,
     save_raw,
     extract_item,
+    process,
 )
 
 from unittest.mock import AsyncMock
@@ -221,3 +222,57 @@ class TestExtractItem:
         assert saved_data == parsed_data
 
         mock_parser.return_value.parse.assert_called_once_with(html)
+
+
+class TestProcess:
+    """
+    Tests for process.
+    """
+    @pytest.mark.asyncio
+    async def test_process(self, mocker):
+        items = [
+            {"id": "123", "url": "https://example.com/123"},
+            {"id": "456", "url": "https://example.com/456"},
+        ]
+
+        mock_get_pending = mocker.patch(
+            "harvest.sources.ina.process.get_pending_items",
+            return_value=items,
+        )
+
+        mock_fetch = mocker.patch(
+            "harvest.sources.ina.process.fetch_item",
+            return_value="<html></html>",
+        )
+
+        mock_save = mocker.patch(
+            "harvest.sources.ina.process.save_raw",
+        )
+
+        mock_extract = mocker.patch(
+            "harvest.sources.ina.process.extract_item",
+        )
+
+        mock_sleep = mocker.patch(
+            "harvest.sources.ina.process.asyncio.sleep",
+        )
+
+        mock_client = mocker.patch(
+            "harvest.sources.ina.process.INAClient"
+        )
+
+        mock_client.return_value.close = mocker.AsyncMock()
+
+        await process(emission_title="le masque et la plume")
+
+        mock_get_pending.assert_called_once_with(
+            emission_title="le masque et la plume",
+            limit=None,
+        )
+
+        assert mock_fetch.await_count == 2
+        assert mock_save.call_count == 2
+        assert mock_extract.call_count == 2
+        assert mock_sleep.await_count == 2
+
+        mock_client.return_value.close.assert_awaited_once()
