@@ -7,6 +7,7 @@ from harvest.sources.ina.discover import (
     extract_notices, 
     search_source,
     save_discovery,
+    discover,
 )
 
 from pathlib import Path
@@ -221,30 +222,6 @@ class TestSearchSource:
         assert mock_client.search.call_count == 1
 
     @pytest.mark.asyncio
-    async def test_search_source_invalid_media_type(self, mock_client):
-        with pytest.raises(ValueError, match="Unsupported media type"):
-            await search_source(
-                client=mock_client,
-                media_type="television",
-                media_name="France Inter",
-                emission_title="le masque et la plume",
-            )
-
-        mock_client.search.assert_not_awaited()
-
-    @pytest.mark.asyncio
-    async def test_search_source_invalid_media_name(self, mock_client):
-        with pytest.raises(ValueError, match="Unsupported media name"):
-            await search_source(
-                client=mock_client,
-                media_type="RADIO",
-                media_name="hello world",
-                emission_title="le masque et la plume",
-            )
-
-        mock_client.search.assert_not_awaited()
-
-    @pytest.mark.asyncio
     async def test_search_source_client_error(self, mock_client):
         mock_client.search.side_effect = RuntimeError("INA unavailable")
 
@@ -414,4 +391,28 @@ class TestSaveDiscovery:
                 media_name="France Inter",
                 emission_title="le masque et la plume",
                 data_dir=tmp_path,
+            )
+
+
+class TestDiscover:
+    """
+    Tests for discover.
+    """
+    @pytest.mark.asyncio
+    async def test_discover_invalid_media_type(self):
+        with pytest.raises(ValueError, match="Unsupported media type"):
+            await discover(
+                media_type="television",
+                media_name="France Inter",
+                emission_title="le masque et la plume",
+            )
+
+
+    @pytest.mark.asyncio
+    async def test_discover_invalid_media_name(self):
+        with pytest.raises(ValueError, match="Unsupported media name"):
+            await discover(
+                media_type="RADIO",
+                media_name="hello world",
+                emission_title="le masque et la plume",
             )
