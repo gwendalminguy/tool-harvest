@@ -1,9 +1,8 @@
 """
 tests/sources/ina/test_discover.py
-INA discover tests.
+INA discover module tests.
 """
 from harvest.sources.ina.discover import (
-    slugify,
     extract_notices, 
     search_source,
     save_discovery,
@@ -21,33 +20,6 @@ FIXTURES_DIR = Path(__file__).parent / "fixtures"
 @pytest.fixture
 def mock_client():
     return AsyncMock()
-
-
-class TestSlugify:
-    """
-    Tests for slugify.
-    """
-    @pytest.mark.parametrize(
-        "value, result",
-        [
-            ("Le Masque et la Plume", "le-masque-et-la-plume"),
-            ("La Terre au carré", "la-terre-au-carre"),
-            ("Les Pieds sur terre", "les-pieds-sur-terre"),
-            ("L'été indien", "l-ete-indien"),
-            ("France Culture   -   Les matins", "france-culture-les-matins"),
-            ("Already-normalized", "already-normalized"),
-        ],
-        ids=[
-            "standard-title",
-            "title-with-accent",
-            "title-with-spaces",
-            "title-with-apostrophe",
-            "title-with-special-characters",
-            "title-already-normalized",
-        ],
-    )
-    def test_slugify(self, value, result):
-        assert slugify(value) == result
 
 
 class TestExtractNotices:

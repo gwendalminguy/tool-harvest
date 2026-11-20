@@ -4,6 +4,7 @@ Module containing INA discovery functions.
 """
 from harvest.sources.ina.client import INAClient
 from harvest.sources.ina.validation import validate_media_type, validate_media_name
+from harvest.utils import slugify
 
 from bs4 import BeautifulSoup
 from datetime import datetime
@@ -12,7 +13,6 @@ from urllib.parse import urlparse
 
 import asyncio
 import json
-import unicodedata
 import re
 
 DATA_DIR = Path("data")
@@ -116,18 +116,6 @@ def _extract_notice_id(url: str) -> str | None:
     match = re.search(r"/doc/TV-RADIO/([^/]+)", path)
 
     return match.group(1) if match else None
-
-
-def slugify(value: str) -> str:
-    """
-    Convert a string into a filesystem-friendly directory name.
-    """
-    value = unicodedata.normalize("NFKD", value)
-    value = value.encode("ascii", "ignore").decode("ascii")
-    value = value.lower()
-    value = re.sub(r"[^a-z0-9]+", "-", value)
-
-    return value.strip("-")
 
 
 def save_discovery(

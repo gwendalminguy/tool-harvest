@@ -1,8 +1,7 @@
 """
 tests/sources/ina/test_process.py
-INA process tests.
+INA process module tests.
 """
-from harvest.sources.ina.discover import slugify
 from harvest.sources.ina.process import (
     get_pending_items,
     fetch_item,
@@ -10,6 +9,7 @@ from harvest.sources.ina.process import (
     extract_item,
     process,
 )
+from harvest.utils import slugify
 
 from unittest.mock import AsyncMock
 

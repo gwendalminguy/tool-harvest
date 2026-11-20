@@ -5,6 +5,7 @@ Module containing INA process functions.
 from harvest.sources.ina.client import INAClient
 from harvest.sources.ina.discover import slugify
 from harvest.sources.ina.parser import INAParser
+from harvest.utils import slugify
 
 from pathlib import Path
 
