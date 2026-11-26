@@ -19,10 +19,10 @@ DATA_DIR = Path("data")
 
 
 async def search_source(
+    emission_title: str,
     client: INAClient,
     media_type: str,
     media_name: str,
-    emission_title: str,
 ) -> list[dict]:
     """
     Search the INA catalogue and return discovered notices.
@@ -119,10 +119,10 @@ def _extract_notice_id(url: str) -> str | None:
 
 
 def save_discovery(
+    emission_title: str,
     notices: list[dict],
     media_type: str,
     media_name: str,
-    emission_title: str,
     data_dir: Path = DATA_DIR,
 ) -> Path:
     """
@@ -185,9 +185,9 @@ def save_discovery(
 
 
 async def discover(
+    emission_title: str,
     media_type: str,
     media_name: str,
-    emission_title: str,
 ) -> None:
     validate_media_type(media_type)
     validate_media_name(media_name)
@@ -196,19 +196,19 @@ async def discover(
 
     try:
         notices = await search_source(
+            emission_title=emission_title,
             client=client,
             media_type=media_type,
             media_name=media_name,
-            emission_title=emission_title,
         )
     finally:
         await client.close()
 
     output_file = save_discovery(
+        emission_title=emission_title,
         notices=notices,
         media_type=media_type,
         media_name=media_name,
-        emission_title=emission_title,
     )
 
     print(f"[INFO] Discovered: {len(notices)} notices")
@@ -217,7 +217,7 @@ async def discover(
 
 if __name__ == "__main__":
     asyncio.run(discover(
+        emission_title="le masque et la plume",
         media_type="RADIO",
         media_name="France Inter",
-        emission_title="le masque et la plume",
     ))
