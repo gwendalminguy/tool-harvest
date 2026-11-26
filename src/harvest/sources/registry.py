@@ -14,11 +14,11 @@ SOURCES = {
 }
 
 
-def get_source(source: str) -> Callable:
+def get_source_fn(source: str, fn: str) -> Callable:
     """
-    ...
+    Get a function from a given source.
     """
     try:
-        return SOURCES[source]
+        return SOURCES[source].get(fn)
     except KeyError:
         raise ValueError(f"Unknown source: {source}")
