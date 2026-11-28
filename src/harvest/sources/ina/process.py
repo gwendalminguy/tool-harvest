@@ -124,9 +124,11 @@ def extract_item(
 
 
 async def process(
-    emission_title: str,
+    query: str,
     limit: int | None = None,
 ) -> None:
+    emission_title = query
+
     items = get_pending_items(
         emission_title=emission_title,
         limit=limit,

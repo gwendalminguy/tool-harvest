@@ -185,12 +185,14 @@ def save_discovery(
 
 
 async def discover(
-    emission_title: str,
+    query: str,
     media_type: str,
     media_name: str,
 ) -> None:
     validate_media_type(media_type)
     validate_media_name(media_name)
+
+    emission_title = query
 
     client = INAClient()
 
