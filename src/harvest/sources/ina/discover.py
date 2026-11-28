@@ -186,9 +186,15 @@ def save_discovery(
 
 async def discover(
     query: str,
-    media_type: str,
-    media_name: str,
+    media_type: str | None = None,
+    media_name: str | None = None,
 ) -> None:
+    if media_type is None:
+        raise ValueError('Missing required INA source option: media_type (use: -o "media-type=VALUE")')
+
+    if media_name is None:
+        raise ValueError('Missing required INA source option: media_name (use: -o "media-name=VALUE")')
+
     validate_media_type(media_type)
     validate_media_name(media_name)
 
