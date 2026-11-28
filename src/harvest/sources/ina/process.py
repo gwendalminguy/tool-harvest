@@ -83,9 +83,9 @@ async def fetch_item(
 
 
 def save_raw(
+    emission_title: str,
     item_id: str,
     html: str,
-    emission_title: str,
     data_dir: Path = DATA_DIR,
 ) -> Path:
     """
@@ -101,9 +101,9 @@ def save_raw(
 
 
 def extract_item(
+    emission_title: str,
     item_id: str,
     html: str,
-    emission_title: str,
     data_dir: Path = DATA_DIR,
 ) -> Path:
     """
@@ -124,9 +124,11 @@ def extract_item(
 
 
 async def process(
-    emission_title: str,
+    query: str,
     limit: int | None = None,
 ) -> None:
+    emission_title = query
+
     items = get_pending_items(
         emission_title=emission_title,
         limit=limit,
@@ -142,15 +144,15 @@ async def process(
             )
 
             save_raw(
+                emission_title=emission_title,
                 item_id=item["id"],
                 html=html,
-                emission_title=emission_title,
             )
 
             extract_item(
+                emission_title=emission_title,
                 item_id=item["id"],
                 html=html,
-                emission_title=emission_title,
             )
 
             print(f"[INFO] Fetched and saved: {item['id']}")

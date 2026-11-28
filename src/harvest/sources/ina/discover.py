@@ -19,10 +19,10 @@ DATA_DIR = Path("data")
 
 
 async def search_source(
+    emission_title: str,
     client: INAClient,
     media_type: str,
     media_name: str,
-    emission_title: str,
 ) -> list[dict]:
     """
     Search the INA catalogue and return discovered notices.
@@ -119,10 +119,10 @@ def _extract_notice_id(url: str) -> str | None:
 
 
 def save_discovery(
+    emission_title: str,
     notices: list[dict],
     media_type: str,
     media_name: str,
-    emission_title: str,
     data_dir: Path = DATA_DIR,
 ) -> Path:
     """
@@ -185,30 +185,38 @@ def save_discovery(
 
 
 async def discover(
-    media_type: str,
-    media_name: str,
-    emission_title: str,
+    query: str,
+    media_type: str | None = None,
+    media_name: str | None = None,
 ) -> None:
+    if media_type is None:
+        raise ValueError('Missing required INA source option: media_type (use: -o "media-type=VALUE")')
+
+    if media_name is None:
+        raise ValueError('Missing required INA source option: media_name (use: -o "media-name=VALUE")')
+
     validate_media_type(media_type)
     validate_media_name(media_name)
+
+    emission_title = query
 
     client = INAClient()
 
     try:
         notices = await search_source(
+            emission_title=emission_title,
             client=client,
             media_type=media_type,
             media_name=media_name,
-            emission_title=emission_title,
         )
     finally:
         await client.close()
 
     output_file = save_discovery(
+        emission_title=emission_title,
         notices=notices,
         media_type=media_type,
         media_name=media_name,
-        emission_title=emission_title,
     )
 
     print(f"[INFO] Discovered: {len(notices)} notices")
@@ -217,7 +225,7 @@ async def discover(
 
 if __name__ == "__main__":
     asyncio.run(discover(
+        emission_title="le masque et la plume",
         media_type="RADIO",
         media_name="France Inter",
-        emission_title="le masque et la plume",
     ))

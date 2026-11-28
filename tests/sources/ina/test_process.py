@@ -162,9 +162,9 @@ class TestSaveRaw:
         html = "<html><body>INA Notice</body></html>"
 
         result = save_raw(
+            emission_title="le masque et la plume",
             item_id="PH_123",
             html=html,
-            emission_title="le masque et la plume",
             data_dir=tmp_path,
         )
 
@@ -200,9 +200,9 @@ class TestExtractItem:
         mock_parser.return_value.parse.return_value = parsed_data
 
         result = extract_item(
+            emission_title="le masque et la plume",
             item_id="PH_123",
             html=html,
-            emission_title="le masque et la plume",
             data_dir=tmp_path,
         )
 
@@ -263,7 +263,7 @@ class TestProcess:
 
         mock_client.return_value.close = mocker.AsyncMock()
 
-        await process(emission_title="le masque et la plume")
+        await process(query="le masque et la plume")
 
         mock_get_pending.assert_called_once_with(
             emission_title="le masque et la plume",

@@ -119,25 +119,25 @@ class TestSearchSource:
         mock_client.search.side_effect = ["HTML page 1", ""]
 
         result = await search_source(
+            emission_title="le masque et la plume",
             client=mock_client,
             media_type="RADIO",
             media_name="France Inter",
-            emission_title="le masque et la plume",
         )
 
         assert result == [{"id": "PH_123"}]
         assert mock_client.search.call_count == 2
 
         mock_client.search.assert_any_await(
-            base_label="RADIO",
             emission_title="le masque et la plume",
+            base_label="RADIO",
             media_name="France Inter",
             page=1,
         )
 
         mock_client.search.assert_any_await(
-            base_label="RADIO",
             emission_title="le masque et la plume",
+            base_label="RADIO",
             media_name="France Inter",
             page=2,
         )
@@ -161,10 +161,10 @@ class TestSearchSource:
         mocker.patch("harvest.sources.ina.discover.asyncio.sleep")
 
         result = await search_source(
+            emission_title="le masque et la plume",
             client=mock_client,
             media_type="RADIO",
             media_name="France Inter",
-            emission_title="le masque et la plume",
         )
 
         assert result == [
@@ -184,10 +184,10 @@ class TestSearchSource:
         mock_client.search.return_value = ""
 
         result = await search_source(
+            emission_title="le masque et la plume",
             client=mock_client,
             media_type="RADIO",
             media_name="France Inter",
-            emission_title="le masque et la plume",
         )
 
         assert result == []
@@ -199,10 +199,10 @@ class TestSearchSource:
 
         with pytest.raises(RuntimeError, match="INA unavailable"):
             await search_source(
+                emission_title="le masque et la plume",
                 client=mock_client,
                 media_type="RADIO",
                 media_name="France Inter",
-                emission_title="le masque et la plume",
             )
 
 
@@ -217,10 +217,10 @@ class TestSaveDiscovery:
         ]
 
         output_file = save_discovery(
+            emission_title="le masque et la plume",
             notices=notices,
             media_type="RADIO",
             media_name="France Inter",
-            emission_title="le masque et la plume",
             data_dir=tmp_path,
         )
 
@@ -268,10 +268,10 @@ class TestSaveDiscovery:
         ]
 
         save_discovery(
+            emission_title="le masque et la plume",
             notices=new_notices,
             media_type="RADIO",
             media_name="France Inter",
-            emission_title="le masque et la plume",
             data_dir=tmp_path,
         )
 
@@ -305,10 +305,10 @@ class TestSaveDiscovery:
         ]
 
         save_discovery(
+            emission_title="le masque et la plume",
             notices=new_notices,
             media_type="RADIO",
             media_name="France Inter",
-            emission_title="le masque et la plume",
             data_dir=tmp_path,
         )
 
@@ -342,10 +342,10 @@ class TestSaveDiscovery:
 
         with pytest.raises(ValueError, match="Invalid"):
             save_discovery(
+                emission_title="le masque et la plume",
                 notices=[],
                 media_type="RADIO",
                 media_name="France Inter",
-                emission_title="le masque et la plume",
                 data_dir=tmp_path,
             )
 
@@ -358,10 +358,10 @@ class TestSaveDiscovery:
 
         with pytest.raises(json.JSONDecodeError):
             save_discovery(
+                emission_title="le masque et la plume",
                 notices=[],
                 media_type="RADIO",
                 media_name="France Inter",
-                emission_title="le masque et la plume",
                 data_dir=tmp_path,
             )
 
@@ -392,23 +392,23 @@ class TestDiscover:
         mock_client.return_value.close = mocker.AsyncMock()
 
         await discover(
+            query="le masque et la plume",
             media_type="RADIO",
             media_name="France Inter",
-            emission_title="le masque et la plume",
         )
 
         mock_search.assert_awaited_once_with(
+            emission_title="le masque et la plume",
             client=mock_client.return_value,
             media_type="RADIO",
             media_name="France Inter",
-            emission_title="le masque et la plume",
         )
 
         mock_save.assert_called_once_with(
+            emission_title="le masque et la plume",
             notices=notices,
             media_type="RADIO",
             media_name="France Inter",
-            emission_title="le masque et la plume",
         )
 
         mock_client.return_value.close.assert_awaited_once()
@@ -417,9 +417,9 @@ class TestDiscover:
     async def test_discover_invalid_media_type(self):
         with pytest.raises(ValueError, match="Unsupported media type"):
             await discover(
+                query="le masque et la plume",
                 media_type="television",
                 media_name="France Inter",
-                emission_title="le masque et la plume",
             )
 
 
@@ -427,7 +427,7 @@ class TestDiscover:
     async def test_discover_invalid_media_name(self):
         with pytest.raises(ValueError, match="Unsupported media name"):
             await discover(
+                query="le masque et la plume",
                 media_type="RADIO",
                 media_name="hello world",
-                emission_title="le masque et la plume",
             )
