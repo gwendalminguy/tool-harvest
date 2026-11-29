@@ -2,6 +2,15 @@
 
 This document tracks the history for notable changes to **Harvest**.
 
+## [0.1.1] - 2026-11-29
+
+Fixes packaging issues identified after the initial release.
+
+### Fixed
+
+- Included missing JSON resource files in package distributions
+- Updated licence declaration to use the SPDX standard
+
 ## [0.1.0] - 2026-11-29
 
 Initial release of **Harvest**, a CLI tool to collect, archive, and structure information from multiple sources.
