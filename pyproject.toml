@@ -14,10 +14,10 @@ requires-python = ">=3.10"
 classifiers = [
     "Programming Language :: Python :: 3",
     "Programming Language :: Python :: 3.10",
-    "License :: OSI Approved :: MIT License",
     "Operating System :: OS Independent"
 ]
-license = { file = "LICENSE" }
+license = "MIT"
+license-files = ["LICENSE"]
 maintainers = [
   { name = "Gwendal Minguy-Pèlerin", email = "gwendalminguy@outlook.fr" }
 ]
@@ -52,3 +52,6 @@ addopts = "-ra"
 
 [tool.setuptools.packages.find]
 where = ["src"]
+
+[tool.setuptools.package-data]
+"harvest.sources.ina" = ["resources/*.json"]
