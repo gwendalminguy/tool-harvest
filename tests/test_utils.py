@@ -2,7 +2,7 @@
 tests/test_utils.py
 Utils module tests.
 """
-from harvest.utils import slugify, parse_options
+from harvest.utils import slugify, parse_options, validate_options
 
 import pytest
 import typer
@@ -83,3 +83,83 @@ class TestParseOptions:
 
     def test_parse_options_emty(self):
         assert parse_options([]) == {}
+
+
+class TestValidateOptions:
+    """
+    Tests for validate_options.
+    """
+    def test_options_valid(self):
+        """
+        Accepts options matching the handler signature.
+        """
+        def handler(query, media_type: str = None, media_name: str = None):
+            pass
+
+        validate_options(
+            handler=handler,
+            options={
+                "media_type": "RADIO",
+                "media_name": "France Inter",
+            },
+        )
+
+
+    def test_options_unknown(self):
+        """
+        Raises ValueError when an option is not supported.
+        """
+        def handler(query, media_type: str = None):
+            pass
+
+        with pytest.raises(ValueError, match="Unknown options"):
+            validate_options(
+                handler=handler,
+                options={"unknown": "value"},
+            )
+
+
+    def test_options_unknown_multiple(self):
+        """
+        Raises ValueError when multiple options are unsupported.
+        """
+        def handler(query, media_type: str = None):
+            pass
+
+        with pytest.raises(ValueError, match="Unknown options"):
+            validate_options(
+                handler=handler,
+                options={
+                    "abc": "def",
+                    "foo": "bar",
+                },
+            )
+
+
+    def test_options_empty(self):
+        """
+        Accepts an empty options dictionary.
+        """
+        def handler(query, media_type: str = None):
+            pass
+
+        validate_options(
+            handler=handler,
+            options={},
+        )
+
+
+    def test_options_kwargs(self):
+        """
+        Accepts arbitrary options when the handler has **kwargs.
+        """
+        def handler(query, **kwargs):
+            pass
+
+        validate_options(
+            handler=handler,
+            options={
+                "media_type": "RADIO",
+                "media_name": "France Inter",
+            },
+        )
