@@ -3,7 +3,7 @@ harvest/cli.py
 Module containing command-line interface functions.
 """
 from harvest.sources.registry import get_source_fn
-from harvest.utils import parse_options
+from harvest.utils import parse_options, validate_options
 
 import asyncio
 import typer
@@ -41,11 +41,16 @@ def discover(
     parsed_options = parse_options(options)
 
     try:
+        validate_options(handler, parsed_options)
+    except ValueError as error:
+        raise typer.BadParameter(str(error))
+
+    try:
         asyncio.run(handler(
             query=query,
             **parsed_options,
         ))
-    except (ValueError, TypeError) as error:
+    except ValueError as error:
         raise typer.BadParameter(str(error))
 
 
