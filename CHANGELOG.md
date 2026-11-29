@@ -1,3 +1,21 @@
 # Changelog
 
 This document tracks the history for notable changes to **Harvest**.
+
+## [0.1.0] - 2026-11-29
+
+Initial release of **Harvest**, a CLI tool to collect, archive, and structure information from multiple sources.
+
+### Features
+
+- **INA Catalogue** source integration ([French National Audiovisual Institute](https://inatheque.ina.fr))
+- Extensible source registry to simplify future source integrations
+- Command-line interface to interact with available sources
+- Source-specific options to support additional parameters
+
+### Commands
+
+```bash
+$ harvest discover <SOURCE> <QUERY>     [--option KEY=VALUE]
+$ harvest process <SOURCE> <QUERY>      [--limit N]
+```

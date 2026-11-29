@@ -1,5 +1,11 @@
 # Harvest
 
+<div align="center">
+    <a href="https://pypi.org/project/tool-harvest">
+        <img src="https://img.shields.io/pypi/v/tool-harvest?color=blue">
+    </a>
+</div>
+
 A data acquisition and extraction tool designed to collect, archive, and structure information from multiple sources.
 
 ## Description
@@ -8,17 +14,15 @@ The project aims to provide a reusable and extensible framework for retrieving d
 
 ## Objectives
 
-- Support multiple data sources through dedicated source integrations.
-- Support different media types, starting with radio programmes.
 - Discover and index available records from external sources.
-- Download and archive raw source documents.
-- Extract and normalize relevant information.
-- Preserve source references and data provenance.
+- Download and archive raw source documents and extract relevant information.
 - Provide structured data that can be exported and consumed by other applications.
+- Support multiple data sources through dedicated source integrations.
+- Preserve source references and data provenance.
 
 ## Flow Logic
 
-On launch, Harvest works as follow:
+Harvest works as follow:
 
 1. **Selection**: select a data source, a media type, a media name, and a title to search for.
 2. **Discovery**: query the source catalogue to discover available records and their notice identifier.
@@ -73,29 +77,33 @@ Raw documents are preserved independently from extracted data, allowing extracti
 
 ## Installation
 
-In order to install Harvest, the two steps of this guide must be followed:
-
-**1. Cloning the repository**
-
-To use Harvest, this repository must be cloned locally, using the following command:
+It is recommended to create a virtual environment before installing Harvest:
 
 ```bash
-git clone https://github.com/gwendalminguy/tool-harvest.git
+$ python3 -m venv venv
+$ source venv/bin/activate
+$ pip install tool-harvest
 ```
 
-**2. Installing the dependencies**
+## Usage
+
+Harvest can be run using the following commands:
+
+### Discover
 
 ```bash
-python3 -m venv venv
-source venv/bin/activate
-pip install tool-harvest
+$ harvest discover <source> <query> [<options>]             # Run Harvest to discover available records for a specified external source.
 ```
 
-## Project Status
+### Process
 
-The initial development phase focuses on:
+```bash
+$ harvest process <source> <query> [<limit>]                # Run Harvest to process each record by downloading it and extracting relevant information.
+```
 
-- Implementing INA radio programme discovery.
-- Building a local inventory of source records.
-- Downloading and archiving individual INA notices.
-- Developing extraction and normalization mechanisms.
+### Help
+
+```bash
+$ harvest --help                                            # Show help with description for available commands.
+$ harvest <command> --help                                  # Show help with arguments/options description for the specified command.
+```
