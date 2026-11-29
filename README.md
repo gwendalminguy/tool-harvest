@@ -10,7 +10,12 @@ A data acquisition and extraction tool designed to collect, archive, and structu
 
 ## Description
 
-The project aims to provide a reusable and extensible framework for retrieving data from different content providers and media types. The initial focus is on collecting radio programme records from the [INA Catalogue](https://catalogue.ina.fr/).
+The project aims to provide a reusable and extensible framework for retrieving structured data from different content providers of any media type, that can be consumed by other applications.
+
+## Status
+
+**v0.1.1** - Configuration Fix \
+Includes fixed packaging issues ensuring all required resources are included in distributions.
 
 ## Objectives
 
