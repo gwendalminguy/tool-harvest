@@ -1,0 +1,54 @@
+[build-system]
+requires = ["setuptools>=69", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "tool-harvest"
+version = "0.1.0"
+authors = [
+    { name = "Gwendal Minguy-Pèlerin", email = "gwendalminguy@outlook.fr" }
+]
+description = "Data acquisition and extraction tool."
+readme = "README.md"
+requires-python = ">=3.10"
+classifiers = [
+    "Programming Language :: Python :: 3",
+    "Programming Language :: Python :: 3.10",
+    "License :: OSI Approved :: MIT License",
+    "Operating System :: OS Independent"
+]
+license = { file = "LICENSE" }
+maintainers = [
+  { name = "Gwendal Minguy-Pèlerin", email = "gwendalminguy@outlook.fr" }
+]
+dependencies = [
+    "beautifulsoup4>=4.15.0,<4.16.0",
+    "httpx>=0.28.0,<0.29.0",
+    "typer>=0.29.0,<0.30.0",
+]
+keywords = ["cli", "devtools", "acquisition", "extraction", "productivity"]
+
+[project.scripts]
+harvest = "harvest.cli:app"
+
+[project.urls]
+Homepage = "https://github.com/gwendalminguy/tool-harvest"
+Repository = "https://github.com/gwendalminguy/tool-harvest"
+Changelog = "https://github.com/gwendalminguy/tool-harvest/blob/main/CHANGELOG.md"
+
+[project.optional-dependencies]
+dev = [
+    "pytest>=9.2.0,<9.3.0",
+    "pytest-mock>=3.17.0,<3.18.0",
+    "pytest-asyncio>=1.5.0,<1.6.0",
+    "respx>=0.23.0,<0.24.0",
+    "ruff>=0.17.0,<0.18.0",
+]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = ["src"]
+addopts = "-ra"
+
+[tool.setuptools.packages.find]
+where = ["src"]
