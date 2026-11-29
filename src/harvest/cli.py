@@ -15,24 +15,27 @@ app = typer.Typer()
 def discover(
     source: str = typer.Argument(help="Source to search a title on."),
     query: str = typer.Argument(help="Title to search for."),
-    options: list[str] = typer.Option([], "--option", "-o"),
+    options: list[str] = typer.Option([], "--option", "-o", help="Source-specific options."),
 ) -> None:
     """
     Discover all available notices for a query from a source.
     """
-    handler = get_source_fn(
-        source=source,
-        fn="discover",
-    )
+    try:
+        handler = get_source_fn(
+            source=source,
+            fn="discover",
+        )
+    except ValueError as error:
+        raise typer.BadParameter(str(error))
 
-    options = parse_options(options)
+    parsed_options = parse_options(options)
 
     try:
         asyncio.run(handler(
             query=query,
-            **options,
+            **parsed_options,
         ))
-    except ValueError as error:
+    except (ValueError, TypeError) as error:
         raise typer.BadParameter(str(error))
 
 
@@ -45,10 +48,13 @@ def process(
     """
     Fetch and save all notices for a query from a source.
     """
-    handler = get_source_fn(
-        source=source,
-        fn="process",
-    )
+    try:
+        handler = get_source_fn(
+            source=source,
+            fn="process",
+        )
+    except ValueError as error:
+        raise typer.BadParameter(str(error))
 
     asyncio.run(handler(
         query=query,
