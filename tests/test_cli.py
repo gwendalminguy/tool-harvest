@@ -120,3 +120,92 @@ class TestDiscover:
 
         assert result.exit_code != 0
         assert "Unknown options: hello" in result.output
+
+
+class TestProcess:
+    """
+    Tests for process.
+    """
+    @patch("harvest.cli.get_source_fn")
+    def test_process_success(self, mock_get_source_fn):
+        mock_handler = AsyncMock()
+        mock_get_source_fn.return_value = mock_handler
+
+        result = runner.invoke(app, ["process", "ina", "test"])
+
+        assert result.exit_code == 0
+
+        mock_get_source_fn.assert_called_once_with(
+            source="ina",
+            fn="process",
+        )
+
+        mock_handler.assert_awaited_once_with(
+            query="test",
+            limit=None,
+        )
+
+
+    @patch("harvest.cli.get_source_fn")
+    def test_process_unknown_source(self, mock_get_source_fn):
+        mock_get_source_fn.side_effect = ValueError("Unknown source: unknown")
+
+        result = runner.invoke(app, ["process", "unknown", "test"])
+
+        assert result.exit_code != 0
+        assert "Unknown source: unknown" in result.output
+
+        mock_get_source_fn.assert_called_once_with(
+            source="unknown",
+            fn="process",
+        )
+
+
+    @patch("harvest.cli.get_source_fn")
+    @pytest.mark.parametrize(
+        ("arguments, missing"),
+        [
+            (["process"], "source"),
+            (["process", "ina"], "query"),
+        ],
+        ids=[
+            "missing-source",
+            "missing-query",
+        ],
+    )
+    def test_process_missing_arguments(self, mock_get_source_fn, arguments, missing):
+        result = runner.invoke(app, arguments)
+
+        assert result.exit_code != 0
+        assert f"Missing argument '{missing}'" in result.output
+
+        mock_get_source_fn.assert_not_called()
+
+
+    @patch("harvest.cli.get_source_fn")
+    def test_process_with_limit(self, mock_get_source_fn):
+        mock_handler = AsyncMock()
+        mock_get_source_fn.return_value = mock_handler
+
+        result = runner.invoke(
+            app,
+            [
+                "process",
+                "ina",
+                "test",
+                "--limit",
+                "10",
+            ],
+        )
+
+        assert result.exit_code == 0
+
+        mock_get_source_fn.assert_called_once_with(
+            source="ina",
+            fn="process",
+        )
+
+        mock_handler.assert_awaited_once_with(
+            query="test",
+            limit=10,
+        )
