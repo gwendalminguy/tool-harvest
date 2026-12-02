@@ -4,7 +4,7 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "tool-harvest"
-version = "0.1.1"
+version = "0.1.2"
 authors = [
     { name = "Gwendal Minguy-Pèlerin", email = "gwendalminguy@outlook.fr" }
 ]
