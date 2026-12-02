@@ -14,8 +14,8 @@ The project aims to provide a reusable and extensible framework for retrieving s
 
 ## Status
 
-**v0.1.1** - Configuration Fix \
-Includes fixed packaging issues ensuring all required resources are included in distributions.
+**v0.1.2** - Quality & Reliability Improvement \
+Includes expanded test coverage, argument validation and error handling.
 
 ## Objectives
 
@@ -44,6 +44,7 @@ The project contains several files and directories, which are the following:
 | [`src/`](src/) | The package source code directory. |
 | [`tests/`](tests/) | The package tests directory. |
 | [`CHANGELOG.md`](CHANGELOG.md) | The markdown file listing the changes history of the tool. |
+| [`CONTRIBUTING.md`](CONTRIBUTING.md) | The markdown file describing contribution guidelines. |
 | [`LICENSE`](LICENSE) | The text file defining the license of the tool. |
 | [`README.md`](README.md) | The markdown file introducting the tool. |
 | [`pyproject.toml`](pyproject.toml) | The packaging configuration file. |
@@ -97,18 +98,18 @@ Harvest can be run using the following commands:
 ### Discover
 
 ```bash
-$ harvest discover <source> <query> [<options>]             # Run Harvest to discover available records for a specified external source.
+$ harvest discover <source> <query> [<options>]         # Run Harvest to discover available records for a specified external source.
 ```
 
 ### Process
 
 ```bash
-$ harvest process <source> <query> [<limit>]                # Run Harvest to process each record by downloading it and extracting relevant information.
+$ harvest process <source> <query> [<limit>]            # Run Harvest to process each record by downloading it and extracting relevant information.
 ```
 
 ### Help
 
 ```bash
-$ harvest --help                                            # Show help with description for available commands.
-$ harvest <command> --help                                  # Show help with arguments/options description for the specified command.
+$ harvest --help                                        # Show help with description for available commands.
+$ harvest <command> --help                              # Show help with arguments/options description for the specified command.
 ```

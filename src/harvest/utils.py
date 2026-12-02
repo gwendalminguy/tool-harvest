@@ -2,6 +2,9 @@
 harvest/utils.py
 Module containing utility functions.
 """
+from inspect import Parameter, signature
+from typing import Callable
+
 import re
 import typer
 import unicodedata
@@ -36,3 +39,25 @@ def parse_options(options: list[str]) -> dict[str, str]:
         parsed[key.replace("-", "_")] = value
 
     return parsed
+
+
+def validate_options(handler: Callable, options: dict) -> None:
+    """
+    Validate options against a handler's signature.
+    """
+    parameters = signature(handler).parameters
+
+    accepts_kwargs = any(
+        parameter.kind == Parameter.VAR_KEYWORD
+        for parameter in parameters.values()
+    )
+
+    if accepts_kwargs:
+        return
+
+    unknown_options = options.keys() - parameters.keys()
+
+    if unknown_options:
+        raise ValueError(
+            f"Unknown options: {', '.join(unknown_options)}"
+        )
