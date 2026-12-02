@@ -2,6 +2,23 @@
 
 This document tracks the history for notable changes to **Harvest**.
 
+## [0.1.2] - 2026-12-02
+
+Improves CLI reliability, error handling, and input validation.
+
+### Added
+
+- Validation of source-specific options against handler signatures
+- Help messages for CLI arguments and options
+- CLI tests for `discover` and `process` commands
+- Contributing documentation
+
+### Changed
+
+- Centralized handler resolution with error handling
+- Improved error handling for invalid sources and options
+- Blocked unintended network connections during tests
+
 ## [0.1.1] - 2026-11-29
 
 Fixes packaging issues identified after the initial release.
